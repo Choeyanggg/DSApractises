@@ -1,0 +1,2 @@
+# Write your MySQL query statement below
+select distinct num as ConsecutiveNums from (select num,lag(num,1) over (order by id) as prev1, lag(num,2) over (order by id) as prev2 from Logs) as temp where num=prev1 and prev1=prev2
