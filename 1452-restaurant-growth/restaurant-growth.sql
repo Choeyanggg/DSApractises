@@ -1,0 +1,2 @@
+# Write your MySQL query statement below
+select visited_on, total as 'amount', round(total/7,2) as average_amount from (select *, sum(daily_total) over (order by visited_on rows between 6 preceding and current row) as total, lag(visited_on,6) over (order by visited_on) as prevdate from (select * ,sum(amount) as daily_total from Customer group by visited_on)as temp) as final where datediff(visited_on,prevdate)=6
